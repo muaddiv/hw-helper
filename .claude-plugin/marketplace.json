@@ -1,0 +1,7 @@
+{
+  "name": "hwhelper-local",
+  "owner": { "name": "hwhelper" },
+  "plugins": [
+    { "name": "hwhelper", "source": "./", "description": "Four assignment skills: dq, peer-response, paper, ppt." }
+  ]
+}
