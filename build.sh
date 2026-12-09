@@ -38,6 +38,9 @@ if [ "${1:-}" = "--check" ]; then
   for z in "$t"/upload/*.zip; do
     [ -f "upload/$(basename "$z")" ] && [ "$(zsum "$z")" = "$(zsum "upload/$(basename "$z")")" ] || { echo "$(basename "$z") is out of date"; bad=1; }
   done
+  for z in upload/*.zip; do
+    [ -f "$t/upload/$(basename "$z")" ] || { echo "$(basename "$z") is unexpected"; bad=1; }
+  done
   rm -rf "$t"
   [ $bad = 0 ] && echo "in sync" || { echo "run ./build.sh and commit"; exit 1; }
 else
