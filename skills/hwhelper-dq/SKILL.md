@@ -1,6 +1,6 @@
 ---
 name: hwhelper-dq
-description: Turns a discussion question prompt into a submission-ready initial DQ post (about 200 words) with verified free peer-reviewed sources and APA 7 references, checked against the DQ rubric. Use when the user writes hwhelper-dq, or asks for an initial discussion question post, DQ post, or discussion board answer, e.g. 'hwhelper-dq: list out advantages of using SWOT analysis'.
+description: 'Turns a discussion question prompt into a submission-ready initial DQ post (about 200 words) with verified free peer-reviewed sources and APA 7 references, checked against the DQ rubric. Use when the user writes hwhelper-dq, or asks for an initial discussion question post, DQ post, or discussion board answer, e.g. "hwhelper-dq: list out advantages of using SWOT analysis".'
 ---
 
 # hwhelper-dq
