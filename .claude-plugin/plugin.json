@@ -1,0 +1,5 @@
+{
+  "name": "hwhelper",
+  "description": "Turn an assignment prompt (DQ post, peer reply, paper, slide deck) into a submission-ready draft.",
+  "version": "0.1.0"
+}
