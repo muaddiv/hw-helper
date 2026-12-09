@@ -9,7 +9,7 @@ Four Claude skills that turn an assignment prompt into a submission-ready draft,
 | `hwhelper-paper` | APA 7 `.docx` plus a PDF check copy |
 | `hwhelper-ppt` | Editable `.pptx` with speaker-notes script on every slide |
 
-`shared/rules.md` is the single rule set; `shared/workflow.md` is the common pipeline. `build.sh` copies both into each skill's `references/`.
+`shared/rules.md` is the single rule set; `shared/workflow.md` is the common pipeline. `build.sh` generates every uploadable file from them (see Maintaining).
 
 ## Two ways to install (same content, kept in sync)
 
@@ -32,7 +32,7 @@ The `remove-ai-marks` HTTP service is usually unreachable from the chat sandbox;
 
 ## Maintaining (not needed for users)
 
-Edit only `src/<skill>/SKILL.md` (the type-specific part) and `shared/*.md`, then run `./build.sh`. It regenerates `skills/` (the Claude Code plugin), `upload/*/SKILL.md` and `upload/*.zip` from the same sources, so all four skills and both formats share identical rules. `./build.sh --check` fails if any committed output is stale; CI runs it on every push.
+Edit only `src/<skill>/SKILL.md` (the type-specific part) and `shared/*.md`, then run `./build.sh`. It regenerates `skills/` (the Claude Code plugin), `upload/*/SKILL.md` and `upload/*.zip` from the same sources, so all four skills and both formats share identical rules. `./build.sh --check` fails if any committed output is stale; CI runs it on every push. After merging or accepting suggested edits to `src/` or `shared/`, run `./build.sh` and commit the regenerated files with them; never edit `skills/` or `upload/` by hand.
 
 ### Manual checks to run in claude.ai (not testable from here)
 
@@ -54,6 +54,6 @@ Or add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-h
 
 ## Optional extras
 
-- **Humanizer site + AI-detector target (<20%):** used only when a browser tool is available (Claude Code / Claude in Chrome). It sends the draft body to a third-party site, and its detector availability is not verified. Follow your school's AI policy.
+- **Clever AI Humanizer + AI-detector target (<20%):** off by default. It runs only if you explicitly authorize sending the draft body (never the references) to cleverhumanizer.ai, and only when a browser tool is available (Claude Code / Claude in Chrome). If the site has a detector, the skill re-humanizes up to 3 rounds until the score is under 20% and reports the score it actually read. Detector availability is not verified. Otherwise the skill just says the step wasn't run. Follow your school's AI policy.
 - **YouTube transcripts:** if the prompt links a YouTube video and you give no transcript, the skill tries to fetch it. In claude.ai the sandbox often can't reach YouTube; paste the transcript if it says so.
 - **Textbook:** the skills do not download textbooks. Put your textbook in the course folder (Claude Code) or Project knowledge (chat); a library or publisher copy works.
