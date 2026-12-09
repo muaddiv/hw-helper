@@ -9,7 +9,7 @@ Four Claude skills that turn an assignment prompt into a submission-ready draft,
 | `hwhelper-paper` | APA 7 `.docx` plus a PDF check copy |
 | `hwhelper-ppt` | Editable `.pptx` with speaker-notes script on every slide |
 
-`shared/rules.md` is the single rule set; `shared/workflow.md` is the common pipeline. `build.sh` generates every uploadable file from them (see Maintaining).
+`shared/rules.md` is the single rule set; `shared/workflow.md` is the common pipeline. `build.sh` combines them with each type-specific `src/<skill>/SKILL.md` to generate every uploadable file (see Maintaining).
 
 ## Two ways to install (same content, kept in sync)
 
