@@ -23,7 +23,7 @@ If a skill's own SKILL.md and this file disagree, this file wins, except where t
 1. Read the assignment prompt and the rubric before drafting.
 2. Use the week's materials: the textbook chapter, lecture slides, video transcripts and any readings.
 3. Draft, then check the draft against the prompt and the rubric. Confirm every question in the prompt was answered.
-4. Run remove-ai-marks, then the humanizer, at the end. If the remove-ai-marks service can't be reached, say so plainly. Only the humanizer pass runs in that case.
+4. Run remove-ai-marks, then the humanizer, at the end. If the remove-ai-marks service can't be reached, say so plainly. Only the humanizer pass runs in that case. "The humanizer" always means the local `humanizer` skill (or its voice rules). Never send the draft to any third-party site, including cleverhumanizer.ai, unless the student has explicitly authorized it for this run (see workflow Step 5).
 5. Flag any discrepancies (in figures, wording, or between files) instead of fixing them quietly.
 
 #### Writing voice
