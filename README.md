@@ -43,3 +43,9 @@ claude --plugin-dir /path/to/assignment-helper
 ```
 
 Or add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
+
+## Optional extras
+
+- **Humanizer site + AI-detector target (<20%):** used only when a browser tool is available (Claude Code / Claude in Chrome). It sends the draft body to a third-party site, and its detector availability is not verified. Follow your school's AI policy.
+- **YouTube transcripts:** if the prompt links a YouTube video and you give no transcript, the skill tries to fetch it. In claude.ai the sandbox often can't reach YouTube; paste the transcript if it says so.
+- **Textbook:** the skills do not download textbooks. Put your textbook in the course folder (Claude Code) or Project knowledge (chat); a library or publisher copy works.
