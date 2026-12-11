@@ -1,0 +1,10 @@
+# Left out of GitHub's "Download ZIP" so it is a clean plugin upload. All still in git for clones.
+/.claude-plugin/marketplace.json export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/HANDOFF.md export-ignore
+/build.sh export-ignore
+/shared export-ignore
+/src export-ignore
+/upload export-ignore
