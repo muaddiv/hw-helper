@@ -23,8 +23,8 @@ Everything uploadable is committed, so there is nothing to build before using it
 
 ## Claude chat (claude.ai), primary
 
-1. Open **Customize → Plugins → Add → Upload plugin** and select `upload/hwhelper-plugin.zip`. That installs all four skills at once. Use either the plugin or the individual skills, not both, or you'll have duplicates.
-   - One skill at a time instead: Settings → Capabilities → Skills → upload a zip from `upload/` (or a `SKILL.md` file; zip it yourself if the uploader insists on a zip).
+1. Open **Customize → Plugins → Add → Upload plugin** and select the repo download: on GitHub choose **Code → Download ZIP** (no git needed) and upload that file as it is. That installs all four skills at once. `upload/hwhelper-plugin.zip` is the same plugin as a single file. Use either the plugin or the individual skills, not both, or you'll have duplicates.
+   - One skill at a time instead: Settings → Capabilities → Skills → download a zip from the `upload/` folder on GitHub (it is not part of Download ZIP) and upload it (or a `SKILL.md` file; zip it yourself if the uploader insists on a zip).
 2. Create a Project for the course. Add the textbook, the DQ rubric, each paper/presentation rubric, the essay writing guide and the syllabus to Project knowledge.
 3. In a chat inside that Project, type e.g. `hwhelper-dq: list out advantages of using SWOT analysis`. Other forms: `hwhelper-peer-response: <classmate's post>`, `hwhelper-paper: <instructions>`, `hwhelper-ppt: <instructions>`.
 
@@ -52,7 +52,7 @@ From your course folder (no build step):
 claude --plugin-dir /path/to/assignment-helper
 ```
 
-Or add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
+Or, from a git clone (Download ZIP leaves out the marketplace file), add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
 
 ## Optional extras
 
