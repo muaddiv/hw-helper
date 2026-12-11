@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generates everything uploadable from the sources in src/ and shared/.
-#   ./build.sh          write skills/ (plugin), upload/<skill>/SKILL.md (single file), upload/<skill>.zip
+#   ./build.sh          write skills/ (plugin), upload/<skill>/SKILL.md (single file), upload/<skill>.zip, upload/hwhelper-plugin.zip
 #   ./build.sh --check  fail if the committed outputs differ from what the sources produce
 # Edit only src/ and shared/. Never edit the generated folders by hand.
 set -euo pipefail
@@ -26,6 +26,10 @@ build() { # $1 = output root
     (cd "$tmp/z" && find "$s" -type f | LC_ALL=C sort | zip -X -q "$out/upload/$s.zip" -@)
     rm -rf "$tmp/z"
   done
+  # all four in one: a plugin zip (manifest + skills/) for claude.ai's "Upload plugin"
+  mkdir -p "$tmp/p/.claude-plugin"; cp .claude-plugin/plugin.json "$tmp/p/.claude-plugin/"; cp -R "$out/skills" "$tmp/p/"
+  find "$tmp/p" -exec touch -t 202001010000 {} +
+  (cd "$tmp/p" && find .claude-plugin skills -type f | LC_ALL=C sort | zip -X -q "$out/upload/hwhelper-plugin.zip" -@)
   rm -rf "$tmp"
 }
 
