@@ -47,10 +47,10 @@ Edit only `src/<skill>/SKILL.md` (the type-specific part) and `shared/*.md`, the
 From your course folder (no build step):
 
 ```bash
-claude --plugin-dir /path/to/assignment-helper
+claude --plugin-dir /path/to/hw-helper
 ```
 
-Or add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
+Or add the repo as a marketplace: `/plugin marketplace add /path/to/hw-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
 
 ## Optional extras
 
