@@ -1,6 +1,6 @@
 # Hand-off: build the `hwhelper` skills (Claude chat first, Claude Code second)
 
-You are building four Agent Skills in this repo (`assignment-helper`). Work only inside this repo. Read `shared/rules.md` first: it is the student's full rule set and the single source of truth. Do not restate it in the skills; each skill bundles a copy and adds only what is specific to its assignment type.
+You are building four Agent Skills in this repo (`hw-helper`). Work only inside this repo. Read `shared/rules.md` first: it is the student's full rule set and the single source of truth. Do not restate it in the skills; each skill bundles a copy and adds only what is specific to its assignment type.
 
 ## Goal and where it runs
 
