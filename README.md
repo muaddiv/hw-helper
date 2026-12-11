@@ -11,18 +11,20 @@ Four Claude skills that turn an assignment prompt into a submission-ready draft,
 
 `shared/rules.md` is the single rule set; `shared/workflow.md` is the common pipeline. `build.sh` combines them with each type-specific `src/<skill>/SKILL.md` to generate every uploadable file (see Maintaining).
 
-## Two ways to install (same content, kept in sync)
+## Install (same content in every format, kept in sync)
 
 Everything uploadable is committed, so there is nothing to build before using it.
 
 | Option | Files | Notes |
 |---|---|---|
+| **All four at once (easiest)** | `upload/hwhelper-plugin.zip` | One upload, as a plugin |
 | Single file | `upload/<skill>/SKILL.md` | Rules and workflow inlined (about 175 lines each) |
 | Zip | `upload/<skill>.zip` | Skill folder with `SKILL.md` and `references/`; upload as-is |
 
 ## Claude chat (claude.ai), primary
 
-1. Settings → Capabilities → Skills → upload the four zips from `upload/` (or the four `SKILL.md` files; zip one yourself if the uploader insists on a zip).
+1. Open **Customize → Plugins → Add → Upload plugin** and select the repo download: on GitHub choose **Code → Download ZIP** (no git needed) and upload that file as it is. That installs all four skills at once. `upload/hwhelper-plugin.zip` is the same plugin as a single file. Use either the plugin or the individual skills, not both, or you'll have duplicates.
+   - One skill at a time instead: Settings → Capabilities → Skills → download a zip from the `upload/` folder on GitHub (it is not part of Download ZIP) and upload it (or a `SKILL.md` file; zip it yourself if the uploader insists on a zip).
 2. Create a Project for the course. Add the textbook, the DQ rubric, each paper/presentation rubric, the essay writing guide and the syllabus to Project knowledge.
 3. In a chat inside that Project, type e.g. `hwhelper-dq: list out advantages of using SWOT analysis`. Other forms: `hwhelper-peer-response: <classmate's post>`, `hwhelper-paper: <instructions>`, `hwhelper-ppt: <instructions>`.
 
@@ -32,11 +34,11 @@ The `remove-ai-marks` HTTP service is usually unreachable from the chat sandbox;
 
 ## Maintaining (not needed for users)
 
-Edit only `src/<skill>/SKILL.md` (the type-specific part) and `shared/*.md`, then run `./build.sh`. It regenerates `skills/` (the Claude Code plugin), `upload/*/SKILL.md` and `upload/*.zip` from the same sources, so all four skills and both formats share identical rules. `./build.sh --check` fails if any committed output is stale; CI runs it on every push. After merging or accepting suggested edits to `src/` or `shared/`, run `./build.sh` and commit the regenerated files with them; never edit `skills/` or `upload/` by hand.
+Edit only `src/<skill>/SKILL.md` (the type-specific part) and `shared/*.md`, then run `./build.sh`. It regenerates `skills/` (the Claude Code plugin), `upload/*/SKILL.md` and `upload/*.zip` (including the plugin zip) from the same sources, so all four skills and both formats share identical rules. `./build.sh --check` fails if any committed output is stale; CI runs it on every push. After merging or accepting suggested edits to `src/` or `shared/`, run `./build.sh` and commit the regenerated files with them; never edit `skills/` or `upload/` by hand.
 
 ### Manual checks to run in claude.ai (not testable from here)
 
-- [ ] All four zips upload without error and show as enabled skills.
+- [ ] `hwhelper-plugin.zip` uploads without error and all four skills show as enabled.
 - [ ] The Project holds textbook and rubrics; run one `hwhelper-dq: ...` and confirm it finds the rubric without an upload.
 - [ ] Output is ~200 words, APA correct, sources open, no invented personal details.
 - [ ] `hwhelper-paper` returns `.docx` + PDF; `hwhelper-ppt` returns a `.pptx` that opens in PowerPoint and Google Slides with notes on every slide.
@@ -50,7 +52,7 @@ From your course folder (no build step):
 claude --plugin-dir /path/to/assignment-helper
 ```
 
-Or add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
+Or, from a git clone (Download ZIP leaves out the marketplace file), add the repo as a marketplace: `/plugin marketplace add /path/to/assignment-helper`, then `/plugin install hwhelper@hwhelper-local`. Skills appear as `/hwhelper:hwhelper-dq` etc. Rubrics are looked up in `<course>/rubrics/`; output is also saved to `<week>/hwhelper/`.
 
 ## Optional extras
 
