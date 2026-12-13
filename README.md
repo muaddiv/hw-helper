@@ -56,6 +56,5 @@ Or, from a git clone (Download ZIP leaves out the marketplace file), add the rep
 
 ## Optional extras
 
-- **Clever AI Humanizer + AI-detector target (<20%):** off by default. It runs only if you explicitly authorize sending the draft body (never the references) to cleverhumanizer.ai, and only when a browser tool is available (Claude Code / Claude in Chrome). If the site has a detector, the skill re-humanizes up to 3 rounds until the score is under 20% and reports the score it actually read. Detector availability is not verified. Otherwise the skill just says the step wasn't run. Follow your school's AI policy.
 - **YouTube transcripts:** if the prompt links a YouTube video and you give no transcript, the skill tries to fetch it. In claude.ai the sandbox often can't reach YouTube; paste the transcript if it says so.
 - **Textbook:** the skills do not download textbooks. Put your textbook in the course folder (Claude Code) or Project knowledge (chat); a library or publisher copy works.
