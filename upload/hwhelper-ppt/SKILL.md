@@ -23,7 +23,7 @@ If a skill's own SKILL.md and this file disagree, this file wins, except where t
 1. Read the assignment prompt and the rubric before drafting.
 2. Use the week's materials: the textbook chapter, lecture slides, video transcripts and any readings.
 3. Draft, then check the draft against the prompt and the rubric. Confirm every question in the prompt was answered.
-4. Run remove-ai-marks, then the humanizer, at the end. If the remove-ai-marks service can't be reached, say so plainly. Only the humanizer pass runs in that case. "The humanizer" always means the local `humanizer` skill (or its voice rules). Never send the draft to any third-party site, including cleverhumanizer.ai, unless the student has explicitly authorized it for this run (see workflow Step 5).
+4. Run remove-ai-marks, then the humanizer, at the end. If the remove-ai-marks service can't be reached, say so plainly. Only the humanizer pass runs in that case.
 5. Flag any discrepancies (in figures, wording, or between files) instead of fixing them quietly.
 
 #### Writing voice
@@ -152,7 +152,6 @@ Check against the prompt and rubric: each prompt question → where answered; ea
 - **remove-ai-marks:** if the `remove-ai-marks` skill is available, use it. It needs its HTTP service (`WATERMARKS_SERVICE_URL`, default `http://127.0.0.1:8765`), which the chat sandbox normally can't reach. Try it once; if it can't be reached, say so plainly.
 - **Local fallback, always run** (with the code tool): strip zero-width and other invisible Unicode (U+200B–U+200F, U+2060–U+2064, U+FEFF, U+00AD, U+202A–U+202E, U+2066–U+2069) from the text, and clear the author, last-modified-by, and generator metadata in any .docx/.pptx produced. Report which of the two ran. Don't ask about its optional rewrite layer: the humanizer is the rewrite.
 - **Humanizer:** then apply the `humanizer` skill if available; if not, apply its intent from the voice rules in the Rules section above and say the skill wasn't available.
-- **Clever AI Humanizer (optional, explicit opt-in, needs a browser tool):** only if the student has authorized sending the draft to this third-party site, paste the **body text only** (never the references, title page or citations' formatting) into https://cleverhumanizer.ai, pick the "Clear & Structured" style, click "Humanize AI" and use the result in place of the body. After each humanization round, run the site's AI detector on the humanized body. If the displayed score is 20% or higher, repeat until the score is below 20% or 3 total rounds have run; then report the last score actually displayed, or say it stayed at 20% or above. Never state a score you did not read from the page. Meaning and every citation must survive: Step 6 re-checks them. Otherwise skip this step and flag that the optional humanizer was not run.
 
 ### Step 6: Final check after cleaning
 
